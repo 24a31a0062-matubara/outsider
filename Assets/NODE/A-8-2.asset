@@ -24,6 +24,6 @@ MonoBehaviour:
   - choiceText: "\u3084\u3089\u306A\u3044"
     nextNodeID: A-10
     requiredFlags: []
-  setFlag: 
+  setFlag: kerry
   isEnding: 0
   endingFlag: EndingASeen

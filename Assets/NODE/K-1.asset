@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9dbd2704aa23564494b59df880db035, type: 3}
+  m_Name: K-1
+  m_EditorClassIdentifier: 
+  nodeID: K-1
+  text: 
+  revisitText: 
+  progressType: 0
+  nextNodeID: 
+  choices:
+  - choiceText: "\u30C1\u30E3\u30FC\u30EB\u30BA\u30FB\u30CE\u30EA\u30B9"
+    nextNodeID: M-1
+    requiredFlags:
+    - norisu
+  - choiceText: "\u30B8\u30E3\u30C3\u30AF\u30FB\u30B6\u30FB\u30EA\u30C3\u30D1\u30FC"
+    nextNodeID: N-1
+    requiredFlags:
+    - ripper
+  - choiceText: "\u30C8\u30FC\u30DE\u30B9\u30FB\u30B1\u30EA\u30FC"
+    nextNodeID: O-1
+    requiredFlags:
+    - kerry
+  - choiceText: "\u3053\u306E\u4EBA\u305F\u3061\u3058\u3083\u306A\u3044"
+    nextNodeID: K-2
+    requiredFlags: []
+  setFlag: 
+  isEnding: 0
+  endingFlag: EndingASeen

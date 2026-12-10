@@ -239,6 +239,12 @@ MonoBehaviour:
       m_LigatureGlyphID: 16072
     - m_ComponentGlyphIDs: 293b0000753e0000
       m_LigatureGlyphID: 16007
+    - m_ComponentGlyphIDs: 7d3b0000753e0000
+      m_LigatureGlyphID: 16011
+    - m_ComponentGlyphIDs: df3b0000753e0000
+      m_LigatureGlyphID: 16013
+    - m_ComponentGlyphIDs: 7a3b0000753e0000
+      m_LigatureGlyphID: 16081
     m_GlyphPairAdjustmentRecords:
     - m_FirstAdjustmentRecord:
         m_GlyphIndex: 15825

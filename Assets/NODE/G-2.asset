@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: G-2
   m_EditorClassIdentifier: 
   nodeID: G-2
-  text: 
+  text: "\u958B\u767A\u4E2D"
   revisitText: 
   progressType: 0
   nextNodeID: 

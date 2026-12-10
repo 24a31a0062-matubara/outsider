@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PausePanelController : MonoBehaviour
 {
@@ -29,4 +30,5 @@ public class PausePanelController : MonoBehaviour
     {
         saveLoadPanel.SetActive(false);
     }
+
 }

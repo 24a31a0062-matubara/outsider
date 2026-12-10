@@ -18,6 +18,6 @@ MonoBehaviour:
   progressType: 1
   nextNodeID: A-19
   choices: []
-  setFlag: 
+  setFlag: masa
   isEnding: 0
   endingFlag: EndingASeen

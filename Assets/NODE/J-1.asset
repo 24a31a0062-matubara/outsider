@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9dbd2704aa23564494b59df880db035, type: 3}
   m_Name: J-1
   m_EditorClassIdentifier: 
-  nodeID: 
-  text: 
+  nodeID: J-1
+  text: "\u30A6\u30A3\u30EA\u30A2\u30E0\u300C\u4FFA\u306F\u5DE5\u5834\u3078\u884C\u3063\u3066\u304F\u308B\u3002\u300D\r\n\r\n\u30C6\u30C7\u30A3\u300C\u306A\u3089\u4FFA\u306F\u7236\u89AA\u306E\u3068\u3053\u308D\u3078\u884C\u304F\u3002\u300D\r\n\r\n\u30C6\u30C7\u30A3\u300C\u3044\u3064\u3082\u306E\u6642\u9593\u307E\u3067\u306B\u306F\u623B\u308C\u3002\u300D\r\n\r\n\u30A6\u30A3\u30EA\u30A2\u30E0\u300C\u5206\u304B\u3063\u3066\u308B\u3002\u300D\r\n\r\n\u884C\u304D\u5148\u306F\u30D6\u30EA\u30B9\u30D3\u30EB\u3060\u3002\r\n\r\n"
   revisitText: 
-  progressType: 0
-  nextNodeID: 
+  progressType: 1
+  nextNodeID: J-2
   choices: []
   setFlag: 
   isEnding: 0

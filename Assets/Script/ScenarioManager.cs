@@ -11,11 +11,22 @@ public class ScenarioManager : MonoBehaviour
     [SerializeField] private TMP_Text scenarioText;
     [SerializeField] private GameObject choicePanel;
 
+    [Header("クリック待ちアイコン")]
+    [SerializeField] private TMP_Text clickIndicator;
+
+    [Header("クリック待ちアイコンのアニメーション")]
+    [SerializeField] private float indicatorFloatAmount = 5f;
+    [SerializeField] private float indicatorFloatSpeed = 2f;
+
     [Header("選択肢")]
     [SerializeField] private TMP_Text choiceAText;
     [SerializeField] private TMP_Text choiceBText;
     [SerializeField] private TMP_Text choiceCText;
     [SerializeField] private TMP_Text choiceDText;
+
+    [Header("選択肢フェード")]
+    [SerializeField] private CanvasGroup choiceCanvasGroup;
+    [SerializeField] private float choiceFadeDuration = 0.3f;
 
     [Header("データ")]
     [SerializeField] private ScenarioDatabase database;
@@ -56,14 +67,48 @@ public class ScenarioManager : MonoBehaviour
     private Coroutine choiceButtonCoroutine;
     private bool choicesReady;
 
+    private RectTransform clickIndicatorRect;
+    private Vector3 clickIndicatorStartPosition;
+
     private void Start()
     {
         choicePanel.SetActive(false);
+        clickIndicator.gameObject.SetActive(false);
+
+        clickIndicatorRect = clickIndicator.GetComponent<RectTransform>();
+        clickIndicatorStartPosition = clickIndicatorRect.localPosition;
+
+        // 設定画面で保存した文章速度を読み込む
+        textSpeed = PlayerPrefs.GetFloat("TextSpeed", 0.05f);
+
+        // CONTINUEから来た場合
+        if (TitleManager.PendingContinueData != null)
+        {
+            SaveData data = TitleManager.PendingContinueData;
+            TitleManager.PendingContinueData = null;
+
+            RestoreSaveData(data);
+            return;
+        }
+
+        // NEW GAMEの場合
         LoadNode(startNodeID);
     }
 
     private void Update()
     {
+        // 三角形の浮遊アニメーション
+        if (clickIndicator != null &&
+            clickIndicator.gameObject.activeSelf)
+        {
+            Vector3 pos = clickIndicatorStartPosition;
+
+            pos.y += Mathf.Sin(Time.unscaledTime * indicatorFloatSpeed)
+                * indicatorFloatAmount;
+
+            clickIndicatorRect.localPosition = pos;
+        }
+
         // ロード直後、マウスボタンが離されるまで入力を受け付けない
         if (waitingForMouseRelease)
         {
@@ -323,6 +368,7 @@ public class ScenarioManager : MonoBehaviour
     private void StartTyping()
     {
         isTyping = true;
+        SetClickIndicator(false);
         waitingForClick = false;
 
         typingCoroutine = StartCoroutine(TypeSentence());
@@ -352,6 +398,8 @@ public class ScenarioManager : MonoBehaviour
             {
                 scenarioText.text = pagePrefix + visibleText;
                 scenarioText.ForceMeshUpdate();
+
+                SetClickIndicator(true);
 
                 waitingForNextPage = true;
                 isTyping = false;
@@ -383,6 +431,8 @@ public class ScenarioManager : MonoBehaviour
         isTyping = false;
         waitingForClick = true;
         typingCoroutine = null;
+
+        SetClickIndicator(true);
     }
 
     private void CompleteCurrentSentence()
@@ -419,6 +469,8 @@ public class ScenarioManager : MonoBehaviour
                 waitingForClick = true;
                 waitingForNextPage = true;
 
+                SetClickIndicator(true);
+
                 return;
             }
 
@@ -438,6 +490,9 @@ public class ScenarioManager : MonoBehaviour
         isTyping = false;
         waitingForClick = true;
         waitingForNextPage = false;
+
+        SetClickIndicator(true);
+
     }
 
     private void StopTyping()
@@ -453,7 +508,17 @@ public class ScenarioManager : MonoBehaviour
 
     private void FinishNodeText()
     {
+        SetClickIndicator(false);
         waitingForClick = false;
+
+        // エンディングの場合はエンドクレジットへ
+        if (currentNode.isEnding)
+        {
+            choicePanel.SetActive(false);
+            Time.timeScale = 1f;
+            UnityEngine.SceneManagement.SceneManager.LoadScene("CreditScene");
+            return;
+        }
 
         switch (currentNode.progressType)
         {
@@ -539,7 +604,15 @@ public class ScenarioManager : MonoBehaviour
         SetChoiceButtonsInteractable(false);
         choicesReady = false;
 
+        // フェード開始前に透明にする
+        choiceCanvasGroup.alpha = 0f;
+        choiceCanvasGroup.interactable = false;
+        choiceCanvasGroup.blocksRaycasts = false;
+
         choicePanel.SetActive(true);
+
+        // フェードイン開始
+        StartCoroutine(FadeInChoicePanel());
 
         choiceButtonCoroutine =
             StartCoroutine(EnableChoiceButtonsAfterDelay());
@@ -758,5 +831,32 @@ public class ScenarioManager : MonoBehaviour
         lastClickTime = Time.unscaledTime;
 
         Debug.Log("セーブデータをロードしました: " + data.currentNodeID);
+    }
+
+    private void SetClickIndicator(bool visible)
+    {
+        if (clickIndicator != null)
+        {
+            clickIndicator.gameObject.SetActive(visible);
+        }
+    }
+
+    private IEnumerator FadeInChoicePanel()
+    {
+        float elapsed = 0f;
+
+        while (elapsed < choiceFadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            choiceCanvasGroup.alpha =
+                Mathf.Lerp(0f, 1f, elapsed / choiceFadeDuration);
+
+            yield return null;
+        }
+
+        choiceCanvasGroup.alpha = 1f;
+        choiceCanvasGroup.interactable = true;
+        choiceCanvasGroup.blocksRaycasts = true;
     }
 }
